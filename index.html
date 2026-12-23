@@ -10,16 +10,7 @@
     />
     <meta name="author" content="A. Felipe S. Lima" />
     <meta name="robots" content="index, follow" />
-    <meta
-      name="theme-color"
-      content="#050505"
-      media="(prefers-color-scheme: dark)"
-    />
-    <meta
-      name="theme-color"
-      content="#FAFAFA"
-      media="(prefers-color-scheme: light)"
-    />
+    <meta name="theme-color" id="theme-color-meta" content="#050505" />
 
     <!-- Adaptive Favicons -->
     <link
@@ -79,10 +70,7 @@
       (function () {
         try {
           var saved = localStorage.getItem("afsl-theme");
-          var prefersLight =
-            window.matchMedia &&
-            window.matchMedia("(prefers-color-scheme: light)").matches;
-          var theme = saved || (prefersLight ? "light" : "dark");
+          var theme = saved === "light" ? "light" : "dark";
           document.documentElement.setAttribute("data-theme", theme);
         } catch (e) {
           document.documentElement.setAttribute("data-theme", "dark");
@@ -236,57 +224,58 @@
           </button>
         </div>
       </div>
+    </header>
 
-      <!-- Mobile Navigation Drawer -->
-      <div class="mobile-drawer" id="mobile-drawer" hidden>
-        <div class="mobile-drawer-inner container">
-          <nav class="mobile-nav" aria-label="Menu mobile">
-            <a href="#portfolio" class="mobile-nav-link">Portfólio</a>
-            <a href="#servicos" class="mobile-nav-link">Serviços</a>
-            <a href="#stack" class="mobile-nav-link">Stack Tecnológica</a>
-            <a href="#contato" class="mobile-nav-link">Contato</a>
-          </nav>
+    <!-- Mobile Navigation Drawer (outside header so backdrop-filter does not trap position: fixed) -->
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <div class="mobile-drawer-inner container">
+        <nav class="mobile-nav" aria-label="Menu mobile">
+          <a href="#portfolio" class="mobile-nav-link">Portfólio</a>
+          <a href="#servicos" class="mobile-nav-link">Serviços</a>
+          <a href="#stack" class="mobile-nav-link">Stack Tecnológica</a>
+          <a href="#contato" class="mobile-nav-link">Contato</a>
+        </nav>
 
-          <div class="mobile-drawer-footer">
-            <button
-              type="button"
-              class="theme-toggle-btn"
-              data-theme-toggle
-              aria-pressed="false"
+        <div class="mobile-drawer-footer">
+          <button
+            type="button"
+            class="theme-toggle-btn"
+            data-theme-toggle
+            aria-pressed="false"
+          >
+            <span class="theme-icon" aria-hidden="true" data-theme-icon>◐</span>
+            <span class="theme-toggle-label" data-theme-label
+              >Modo claro</span
             >
-              <span class="theme-toggle-label" data-theme-label
-                >Alternar para modo claro</span
-              >
-            </button>
-            <div class="mobile-social-row">
-              <a
-                href="https://www.linkedin.com/in/devfelipelima/"
-                target="_blank"
-                rel="noopener noreferrer"
-                >LinkedIn</a
-              >
-              <span aria-hidden="true">·</span>
-              <a
-                href="https://github.com/devfelipelimabr"
-                target="_blank"
-                rel="noopener noreferrer"
-                >GitHub</a
-              >
-              <span aria-hidden="true">·</span>
-              <a href="mailto:felipelima85@hotmail.com">E-mail</a>
-            </div>
+          </button>
+          <div class="mobile-social-row">
             <a
-              href="https://api.whatsapp.com/send?phone=5571983593291&text=Ol%C3%A1%20Felipe%2C%20vi%20seu%20portf%C3%B3lio%20AFSL%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto."
+              href="https://www.linkedin.com/in/devfelipelima/"
               target="_blank"
               rel="noopener noreferrer"
-              class="btn btn-primary btn-full"
+              >LinkedIn</a
             >
-              Iniciar conversa no WhatsApp
-            </a>
+            <span aria-hidden="true">·</span>
+            <a
+              href="https://github.com/devfelipelimabr"
+              target="_blank"
+              rel="noopener noreferrer"
+              >GitHub</a
+            >
+            <span aria-hidden="true">·</span>
+            <a href="mailto:felipelima85@hotmail.com">E-mail</a>
           </div>
+          <a
+            href="https://api.whatsapp.com/send?phone=5571983593291&text=Ol%C3%A1%20Felipe%2C%20vi%20seu%20portf%C3%B3lio%20AFSL%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary btn-full"
+          >
+            Iniciar conversa no WhatsApp
+          </a>
         </div>
       </div>
-    </header>
+    </div>
 
     <main id="conteudo">
       <!-- Section 1: Split-Screen Editorial Hero -->
@@ -304,12 +293,12 @@
 
               <h1 id="hero-heading" class="hero-title">
                 Olá, sou
-                <span
+                <span class="hero-name-wrap"><span
                   class="accent-text glitch-name"
                   id="scramble-name"
                   data-text="Felipe Lima"
                   >Felipe Lima</span
-                >. Transformo visão em produtos digitais de alto impacto.
+                >.</span> Transformo visão em produtos digitais de alto impacto.
               </h1>
 
               <p class="hero-lead">
@@ -353,16 +342,78 @@
             </div>
 
             <div class="hero-media">
-              <figure class="portrait-frame glitch-portrait">
-                <img
-                  src="img/deChapeu4x4.png"
-                  alt="Retrato de Felipe Lima, desenvolvedor fullstack e designer gráfico"
-                  class="portrait-img"
-                  width="640"
-                  height="640"
-                  fetchpriority="high"
-                  referrerpolicy="no-referrer"
-                />
+              <!-- Inline SVG Filter: Editorial AFSL Duotone (Obsidian -> Crimson -> Alabaster) -->
+              <svg
+                class="svg-filter-defs"
+                aria-hidden="true"
+                focusable="false"
+                width="0"
+                height="0"
+              >
+                <defs>
+                  <filter
+                    id="afsl-portrait-duotone"
+                    color-interpolation-filters="sRGB"
+                  >
+                    <feColorMatrix
+                      type="saturate"
+                      values="0"
+                      result="grayscale"
+                    />
+                    <feComponentTransfer in="grayscale" result="duotone">
+                      <feFuncR type="table" tableValues="0.04 0.52 0.88 0.97" />
+                      <feFuncG type="table" tableValues="0.04 0.08 0.58 0.97" />
+                      <feFuncB type="table" tableValues="0.05 0.17 0.64 0.98" />
+                      <feFuncA type="identity" />
+                    </feComponentTransfer>
+                  </filter>
+                </defs>
+              </svg>
+
+              <figure
+                class="portrait-frame glitch-portrait"
+                id="portrait-frame"
+                tabindex="0"
+                aria-label="Retrato artístico de Felipe Lima com filtro duotone editorial"
+              >
+                <div class="portrait-stage">
+                  <div class="portrait-grid-bg" aria-hidden="true"></div>
+                  <div class="portrait-halo" aria-hidden="true"></div>
+
+                  <img
+                    src="img/deChapeu4x4.png"
+                    alt="Retrato de Felipe Lima, desenvolvedor fullstack e designer gráfico"
+                    class="portrait-img portrait-img--base"
+                    width="640"
+                    height="640"
+                    fetchpriority="high"
+                    referrerpolicy="no-referrer"
+                  />
+
+                  <img
+                    src="img/deChapeu4x4.png"
+                    alt=""
+                    aria-hidden="true"
+                    class="portrait-img portrait-glitch-layer portrait-glitch-layer--crimson"
+                    width="640"
+                    height="640"
+                    referrerpolicy="no-referrer"
+                  />
+
+                  <img
+                    src="img/deChapeu4x4.png"
+                    alt=""
+                    aria-hidden="true"
+                    class="portrait-img portrait-glitch-layer portrait-glitch-layer--light"
+                    width="640"
+                    height="640"
+                    referrerpolicy="no-referrer"
+                  />
+
+                  <div class="portrait-grain" aria-hidden="true"></div>
+                  <div class="portrait-vignette" aria-hidden="true"></div>
+                </div>
+
                 <figcaption class="portrait-caption">
                   <span>A. Felipe S. Lima</span>
                   <span aria-hidden="true">·</span>

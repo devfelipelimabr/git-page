@@ -122,6 +122,11 @@
     }
 
     const isLight = theme === "light";
+    const themeColorMeta = document.getElementById("theme-color-meta");
+    if (themeColorMeta) {
+      themeColorMeta.setAttribute("content", isLight ? "#FAFAFA" : "#050505");
+    }
+
     const logoSrc = isLight ? "img/blackLogo.svg" : "img/whiteLogo.svg";
     document.querySelectorAll("[data-logo]").forEach((img) => {
       img.setAttribute("src", logoSrc);
@@ -892,9 +897,38 @@
   }
 
   /* ------------------------------------------------------------------------
+     10. Portrait Tap / Click Glitch Pulse (Mobile & Keyboard Friendly)
+     ------------------------------------------------------------------------ */
+  function initPortraitGlitchPulse() {
+    if (prefersReducedMotion) return;
+    const frame = document.getElementById("portrait-frame");
+    if (!frame) return;
+
+    let pulseTimer = null;
+    function triggerPulse() {
+      frame.classList.remove("is-glitching");
+      // Force reflow so rapid taps replay the short glitch burst
+      void frame.offsetWidth;
+      frame.classList.add("is-glitching");
+      window.clearTimeout(pulseTimer);
+      pulseTimer = window.setTimeout(() => {
+        frame.classList.remove("is-glitching");
+      }, 390);
+    }
+
+    frame.addEventListener("click", triggerPulse);
+    frame.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        triggerPulse();
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
      Boot
      ------------------------------------------------------------------------ */
-  document.addEventListener("DOMContentLoaded", () => {
+  function boot() {
     document.querySelectorAll("img").forEach((img) => {
       img.addEventListener("error", () => {
         img.style.display = "none";
@@ -910,5 +944,12 @@
     initPortfolioControls();
     initDesktopCursor();
     initCurrentYear();
-  });
+    initPortraitGlitchPulse();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
 })();

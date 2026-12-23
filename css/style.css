@@ -372,15 +372,36 @@ h3,
   border-top: 1px solid var(--border);
   z-index: 49;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  animation: drawer-fade-in 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mobile-drawer[hidden] {
+  display: none;
+}
+
+@keyframes drawer-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .mobile-drawer-inner {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-height: calc(100dvh - 4.5rem);
+  min-height: 100%;
   padding-block: 2rem;
   gap: 2.5rem;
+}
+
+.hero-name-wrap {
+  white-space: nowrap;
 }
 
 .mobile-nav {
@@ -510,7 +531,15 @@ h3,
   line-height: 1;
 }
 
-/* Portrait Frame with Refined Hover Glitch */
+/* Portrait Frame — Editorial Duotone, Architectural Grid & Refined Glitch */
+.svg-filter-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
 .hero-media {
   display: flex;
 }
@@ -518,32 +547,244 @@ h3,
 .portrait-frame {
   position: relative;
   width: 100%;
-  min-height: 360px;
+  min-height: 390px;
   display: flex;
   flex-direction: column;
   background-color: var(--surface);
   border: 1px solid var(--border);
   border-radius: 16px;
   overflow: hidden;
+  cursor: pointer;
+  transition: border-color 200ms ease;
 }
 
-.portrait-img {
-  width: 100%;
-  height: 100%;
+.portrait-frame:hover,
+.portrait-frame:focus-visible,
+.portrait-frame.is-glitching {
+  border-color: var(--border-strong);
+}
+
+.portrait-stage {
+  position: relative;
   flex: 1 1 auto;
-  object-fit: cover;
-  object-position: center top;
-  filter: contrast(1.06);
-  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1),
-    filter 280ms ease;
+  min-height: 330px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 1.5rem 1rem 0;
+  overflow: hidden;
+  background: radial-gradient(
+    circle at 50% 42%,
+    #141115 0%,
+    #09090b 70%,
+    #050505 100%
+  );
+  isolation: isolate;
 }
 
-.portrait-frame:hover .portrait-img {
-  transform: scale(1.025);
-  filter: contrast(1.12);
+[data-theme="light"] .portrait-stage {
+  background: radial-gradient(
+    circle at 50% 42%,
+    #1d171a 0%,
+    #111114 72%,
+    #09090b 100%
+  );
+}
+
+/* Layer 1: Architectural Hairline Grid */
+.portrait-grid-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image: linear-gradient(
+      to right,
+      rgba(255, 255, 255, 0.06) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.06) 1px,
+      transparent 1px
+    );
+  background-size: 28px 28px;
+  mask-image: radial-gradient(circle at 50% 48%, #000 32%, transparent 86%);
+  -webkit-mask-image: radial-gradient(
+    circle at 50% 48%,
+    #000 32%,
+    transparent 86%
+  );
+  pointer-events: none;
+}
+
+/* Layer 2: Subtle AFSL Crimson Halo */
+.portrait-halo {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 82%;
+  aspect-ratio: 1;
+  z-index: 2;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(225, 29, 72, 0.34) 0%,
+    rgba(225, 29, 72, 0.12) 42%,
+    rgba(225, 29, 72, 0) 72%
+  );
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 0.85;
+  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 280ms ease;
+  pointer-events: none;
+}
+
+.portrait-frame:hover .portrait-halo,
+.portrait-frame:focus-visible .portrait-halo,
+.portrait-frame.is-glitching .portrait-halo {
+  transform: translate(-50%, -50%) scale(1.08);
+  opacity: 1;
+}
+
+/* Layer 3: Cutout Portrait + Editorial Duotone Filter */
+.portrait-img {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 390px;
+  height: 100%;
+  max-height: 410px;
+  object-fit: contain;
+  object-position: center bottom;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.portrait-img--base {
+  filter: grayscale(1) contrast(1.16) url(#afsl-portrait-duotone)
+    drop-shadow(0 14px 28px rgba(0, 0, 0, 0.65));
+  transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 260ms ease;
+}
+
+.portrait-frame:hover .portrait-img--base,
+.portrait-frame:focus-visible .portrait-img--base,
+.portrait-frame.is-glitching .portrait-img--base {
+  transform: scale(1.022);
+  filter: grayscale(1) contrast(1.22) brightness(1.03)
+    url(#afsl-portrait-duotone)
+    drop-shadow(0 16px 32px rgba(225, 29, 72, 0.22));
+}
+
+/* Layer 4: Refined Chromatic Glitch Ghost Slices (Hover / Tap Only) */
+.portrait-glitch-layer {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: calc(100% - 2rem);
+  height: calc(100% - 1.5rem);
+  z-index: 4;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(-50%, 0, 0);
+  will-change: transform, clip-path, opacity;
+}
+
+.portrait-glitch-layer--crimson {
+  filter: grayscale(1) sepia(1) hue-rotate(308deg) saturate(4.5) contrast(1.3);
+  mix-blend-mode: screen;
+}
+
+.portrait-glitch-layer--light {
+  filter: grayscale(1) contrast(1.5) brightness(1.2);
+  mix-blend-mode: lighten;
+}
+
+.portrait-frame:hover .portrait-glitch-layer--crimson,
+.portrait-frame:focus-visible .portrait-glitch-layer--crimson,
+.portrait-frame.is-glitching .portrait-glitch-layer--crimson {
+  animation: portrait-glitch-a 360ms steps(2, end) 1;
+}
+
+.portrait-frame:hover .portrait-glitch-layer--light,
+.portrait-frame:focus-visible .portrait-glitch-layer--light,
+.portrait-frame.is-glitching .portrait-glitch-layer--light {
+  animation: portrait-glitch-b 360ms steps(2, end) 1;
+}
+
+@keyframes portrait-glitch-a {
+  0% {
+    opacity: 0.72;
+    clip-path: inset(16% 0 64% 0);
+    transform: translate3d(calc(-50% - 5px), 0, 0);
+  }
+  33% {
+    opacity: 0.65;
+    clip-path: inset(48% 0 28% 0);
+    transform: translate3d(calc(-50% + 4px), -1px, 0);
+  }
+  66% {
+    opacity: 0.5;
+    clip-path: inset(72% 0 10% 0);
+    transform: translate3d(calc(-50% - 3px), 1px, 0);
+  }
+  100% {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes portrait-glitch-b {
+  0% {
+    opacity: 0.55;
+    clip-path: inset(60% 0 18% 0);
+    transform: translate3d(calc(-50% + 5px), 0, 0);
+  }
+  40% {
+    opacity: 0.45;
+    clip-path: inset(24% 0 54% 0);
+    transform: translate3d(calc(-50% - 4px), 1px, 0);
+  }
+  75% {
+    opacity: 0.35;
+    clip-path: inset(38% 0 44% 0);
+    transform: translate3d(calc(-50% + 3px), 0, 0);
+  }
+  100% {
+    opacity: 0;
+    clip-path: inset(100% 0 0 0);
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Layer 5: Subtle Analog Film Grain & Vignette */
+.portrait-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  opacity: 0.13;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  pointer-events: none;
+}
+
+.portrait-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  background: radial-gradient(
+      circle at 50% 42%,
+      transparent 48%,
+      rgba(5, 5, 5, 0.55) 100%
+    ),
+    linear-gradient(to top, rgba(5, 5, 5, 0.52) 0%, transparent 22%);
+  pointer-events: none;
 }
 
 .portrait-caption {
+  position: relative;
+  z-index: 7;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1605,7 +1846,8 @@ h3,
     animation: none;
   }
 
-  .custom-cursor {
+  .custom-cursor,
+  .portrait-glitch-layer {
     display: none !important;
   }
 }
