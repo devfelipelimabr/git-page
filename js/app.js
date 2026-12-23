@@ -16,14 +16,15 @@
   const FEATURED_ALEM_DO_PEDIDO = {
     id: "alem-do-pedido",
     title: "Além do Pedido",
-    kicker: "Produto em destaque · SaaS em produção · alemdopedido.lol",
+    kicker:
+      "Produto em destaque · SaaS em produção · alem-do-pedido.discloud.app",
     description:
       "Plataforma SaaS voltada para a gestão completa de operações de delivery, cardápios digitais multi-loja, controle de pedidos em tempo real com Modo Cozinha (KDS) e integrações via API.",
     image: "src/assets/images/alem_do_pedido_showcase_1798055013272.jpg",
     imageAlt:
       "Interface do Além do Pedido exibindo o Modo Cozinha (KDS) e cardápio digital de delivery",
-    liveUrl: "https://alemdopedido.lol",
-    liveLabel: "Acessar alemdopedido.lol ↗",
+    liveUrl: "https://alem-do-pedido.discloud.app",
+    liveLabel: "Acessar Além do Pedido ↗",
     repoUrl: "https://github.com/devfelipelimabr",
     repoLabel: "Perfil no GitHub ↗",
     stats: [
