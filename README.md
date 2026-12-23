@@ -1,109 +1,23 @@
----
+# AFSL — Portfólio de Felipe Lima
 
-# AFSL Website
+Portfólio pessoal e comercial de **A. Felipe S. Lima (`AFSL`)** — Desenvolvedor Fullstack e Designer Gráfico — pronto para deploy estático direto no GitHub Pages.
 
-## Overview
+## Destaques
 
-Welcome to the AFSL website repository. This project showcases a personal portfolio and business website for Felipe Lima, a full-stack developer and graphic designer. The website highlights Felipe's services, portfolio, and provides multiple ways to contact him.
+- **Identidade AFSL de Alto Contraste:** tema duplo (escuro e claro) sincronizado com a preferência do sistema e persistido em `localStorage`, com micro-interações de *glitch* refinadas que respeitam `prefers-reduced-motion`.
+- **Destaque Além do Pedido:** vitrine dedicada ao SaaS [Além do Pedido](https://alemdopedido.lol) (delivery multi-loja, Modo Cozinha KDS em tempo real e API) com modal completo de estudo de caso.
+- **Portfólio Dinâmico via GitHub:** carregamento automático dos repositórios públicos de [`@devfelipelimabr`](https://github.com/devfelipelimabr) com cache em `sessionStorage`, filtros por linguagem, busca instantânea, ordenação por recentes/estrelas e fallback resiliente offline.
+- **Serviços & Stack Tecnológica:** lista editorial de serviços sob medida e matriz de tecnologias (PHP, CodeIgniter, Node.js, C#, Solidity, HTML5, CSS3, JavaScript, TypeScript e Design Gráfico).
+- **SEO Técnico & Performance:** HTML5 semântico, tags completas de OpenGraph e Twitter Cards, dados estruturados Schema.org (`Person`, `WebSite`, `SoftwareApplication`) e JavaScript ES6+ nativo sem dependência de jQuery.
 
-## Table of Contents
+## Execução Local e Deploy
 
-1. [Installation](#installation)
-2. [Usage](#usage)
-3. [Project Structure](#project-structure)
-4. [Features](#features)
-5. [Technologies Used](#technologies-used)
-6. [Contact](#contact)
+Por ser um projeto estático puro sem etapa de compilação obrigatória, basta abrir `index.html` com qualquer servidor estático local (como Live Server) ou enviar alterações para a branch `main` para publicação automática via `.github/workflows/static.yml` no GitHub Pages.
 
-## Installation
+## Contato
 
-To get started with the project, follow these steps:
-
-1. **Clone the repository:**
-
-   ```bash
-   git clone https://github.com/devfelipelimabr/git-page.git
-   ```
-
-2. **Navigate to the project directory:**
-
-   ```bash
-   cd git-page
-   ```
-
-3. **Open the project in your code editor (e.g., VS Code):**
-   ```bash
-   code .
-   ```
-
-## Usage
-
-Open the `index.html` file in a web browser to view the website locally. Alternatively, you can use a live server extension in your code editor to serve the files.
-
-## Project Structure
-
-The project directory is organized as follows:
-
-```
-.vscode/
-css/
-  - animations.css
-  - responsivity.css
-  - style.css
-img/
-  - blackLogo.svg
-  - css3-icon.png
-  - deChapeu4x4.png
-  - featureWorkBG.jpg
-  - github-icon.png
-  - HTML-5-Metro.png
-  - javai.png
-  - javascript-icon.png
-  - linkedin.png
-  - lua.png
-  - perfil-2.png
-  - perfil.png
-  - video-bg.svg
-  - whiteLogo.svg
-js/
-  - blurEffect.js
-  - currentYear.js
-  - cursor.js
-  - glitchEffect.js
-  - mobileMenu.js
-  - randomChar.js
-  - toggler.js
-  - welcome.js
-video/
-  - dancer.mp4
-  - eye.mp4
-  - javai.mp4
-index.html
-```
-
-## Features
-
-- **Responsive Design:** The website adapts seamlessly to different screen sizes and devices.
-- **Animations:** Smooth animations for an enhanced user experience.
-- **Contact Links:** Direct links to LinkedIn, GitHub, WhatsApp, and Email.
-- **Portfolio Showcase:** Display of featured work and projects.
-- **SEO Optimization:** Implemented techniques to improve search engine visibility.
-
-## Technologies Used
-
-- **HTML:** Markup language for structuring the content.
-- **CSS:** Styling the website with custom styles, animations, and responsiveness.
-- **JavaScript:** Adding interactivity and dynamic elements.
-- **jQuery:** Simplifying DOM manipulation.
-- **Google Tag Manager:** Integrating analytics tracking.
-
-## Contact
-
-For any inquiries or collaboration opportunities, feel free to reach out:
-
-- **LinkedIn:** [Felipe Lima](https://www.linkedin.com/in/devfelipelima/)
-- **GitHub:** [devfelipelimabr](https://github.com/devfelipelimabr)
-- **WhatsApp:** [Message](https://api.whatsapp.com/send?phone=5571986695268&text=Felipe%20Lima%20-%20Desenvolvedor%20WEB)
-- **Email:** [felipelima85@hotmail.com](mailto:felipelima85@hotmail.com)
-
----
+- **LinkedIn:** [linkedin.com/in/devfelipelima](https://www.linkedin.com/in/devfelipelima/)
+- **GitHub:** [github.com/devfelipelimabr](https://github.com/devfelipelimabr)
+- **Além do Pedido:** [alemdopedido.lol](https://alemdopedido.lol)
+- **WhatsApp:** [Iniciar conversa](https://api.whatsapp.com/send?phone=5571983593291&text=Felipe%20Lima%20-%20Desenvolvedor%20WEB)
+- **E-mail:** [felipelima85@hotmail.com](mailto:felipelima85@hotmail.com)
